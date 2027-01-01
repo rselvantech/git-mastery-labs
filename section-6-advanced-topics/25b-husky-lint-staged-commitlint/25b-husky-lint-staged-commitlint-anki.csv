@@ -1,0 +1,15 @@
+#deck:git-mastery-labs::Section 6 - Advanced Topics::25b-husky-lint-staged-commitlint
+#separator:Comma
+#columns:Front,Back,Tags
+"What does husky init set core.hooksPath to?","The generated folder .husky/_ , not .husky/. Replayed with Husky 9.1.7.","demo25b husky hooks-path"
+"Why is .husky/_ never committed?","Husky writes a .gitignore containing * inside it, which ignores the whole folder. Your scripts in .husky/ are tracked.","demo25b husky generated-folder"
+"Does a .husky/pre-commit file need chmod +x?","No. The stub in .husky/_ is executable and runs your file with sh -e. Replayed: a non-executable hook ran.","demo25b husky no-chmod"
+"What does Husky print when a hook script fails?","husky - <hook> script failed (code N), and the commit is aborted.","demo25b husky failure-line"
+"What makes Husky work in a fresh clone?","The prepare script (husky), which npm install runs and which sets core.hooksPath. clone copies .husky/pre-commit but not the setting.","demo25b husky prepare"
+"What does npm install --ignore-scripts do to a Husky clone?","prepare does not run, so core.hooksPath stays unset and no hook runs. Replayed.","demo25b husky ignore-scripts"
+"What does HUSKY=0 do?","At install, Husky stops (HUSKY=0 skip install); at commit time the stub exits 0 before your script. It skips setup and hooks.","demo25b husky husky-zero"
+"What does --no-verify not skip?","prepare-commit-msg (githooks page). Replayed: it still ran with --no-verify. It does skip pre-commit and commit-msg.","demo25b no-verify prepare-commit-msg"
+"Which hook runs commitlint, and why not pre-commit?","commit-msg, with commitlint --edit $1. Git runs pre-commit before there is a message. From commitlint's guide and the githooks page; not run here.","demo25b commitlint commit-msg"
+"What is lint-staged's relation to hooks?","It is not a hook; you call it from .husky/pre-commit (npx lint-staged). It runs your commands on staged files and adds their changes to the commit (README, not run).","demo25b lint-staged"
+"What happens to an old .git/hooks/pre-commit after husky init?","It no longer runs: core.hooksPath now points at .husky/_. Replayed.","demo25b husky old-hooks"
+"Why does HUSKY=0 npm install leave a clone unprotected?","prepare runs and Husky stops, so core.hooksPath is not set. Fine for CI, not for a developer machine.","demo25b husky ci"

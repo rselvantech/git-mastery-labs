@@ -1,0 +1,17 @@
+#deck:git-mastery-labs::Section 6 - Advanced Topics::22b-gitattributes
+#separator:Comma
+#columns:Front,Back,Tags
+"You add text=auto and commit. A tracked CRLF file is unchanged on disk. Is the stored copy LF now?","No. git add -A has no reason to reprocess an unchanged file, so git ls-files --eol still shows i/crlf. git add --renormalize . then a commit converts it.","demo22b gitattributes renormalize text-auto"
+"Does a new file need --renormalize for text=auto?","No. Its first git add converts it (i/lf, w/crlf) and warns that the working file will be rewritten.","demo22b gitattributes text-auto new-file"
+"What does git ls-files --eol print?","For each path: i/<ending in the index>, w/<ending in the working file> and attr/<the rule that applies>. Endings are lf, crlf, mixed, none or -text.","demo22b gitattributes ls-files-eol diagnostic"
+"After --renormalize and a commit, what ending does the working file have?","The one it had before: the index changed, not the file on disk. It changes when Git rewrites it, for example after rm and git checkout.","demo22b gitattributes renormalize working-file"
+"What ending does a checkout write for text=auto?","The platform's native one, set by core.eol: LF on Linux and macOS, CRLF where core.eol is crlf. A stand-in with core.eol crlf gave w/crlf for the same commit.","demo22b gitattributes core-eol checkout"
+"How does eol=lf differ from text=auto?","eol=lf fixes the working file at LF on every platform. text=auto stores LF and writes the platform's native ending on checkout.","demo22b gitattributes eol-lf text-auto"
+"Does Git need an attribute to treat a file with a NUL byte as binary?","No. With no attribute, git diff already prints 'Binary files ... differ' for it.","demo22b gitattributes binary nul-byte"
+"What does -diff change for a text-looking file?","git diff prints 'Binary files ... differ' instead of a line diff.","demo22b gitattributes diff-unset"
+"What does -merge do when both branches change the file?","It is a conflict with no markers: 'Cannot merge binary files', and the working file is the current branch's version. Choose a side with git checkout --theirs or combine by hand.","demo22b gitattributes merge-unset conflict"
+"What does the binary attribute stand for?","A macro: it sets binary and unsets diff, merge and text.","demo22b gitattributes binary-macro"
+"What two things does a custom diff driver need?","diff=<name> in .gitattributes and git config diff.<name>.textconv <command>. The attribute alone gives an ordinary diff.","demo22b gitattributes diff-driver textconv"
+"How do you see the real diff when a textconv driver is set?","git diff --no-textconv <path>","demo22b gitattributes no-textconv"
+"Which .gitattributes does git archive HEAD read?","The one committed in HEAD, plus .git/info/attributes. An uncommitted line is ignored unless --worktree-attributes is given.","demo22b gitattributes export-ignore archive"
+"What does git check-attr text eol -- <path> print?","One line per attribute: 'set', 'unset', a value such as lf, or 'unspecified'.","demo22b gitattributes check-attr diagnostic"

@@ -1,0 +1,12 @@
+#deck:git-mastery-labs::Section 7 - Scenarios & Team Patterns::30a-worktree-sparse
+#separator:Comma
+#columns:Front,Back,Tags
+"Does git worktree add copy the repository?","No. The new folder's .git is a file pointing into the main repository's .git; the history is shared. Only the checked-out files and per-worktree state are separate. (Try it 1, Task 2)","demo30a worktree shared-history"
+"What happens if you check out a branch that another worktree holds?","switch and add both refuse: fatal: '<branch>' is already used by worktree at '<path>'. (Try it 1, Task 3)","demo30a worktree one-branch-one-worktree"
+"How do you create a branch and its worktree in one command?","git worktree add -b <new> <path>. The branch starts at the current HEAD. (Try it 1, Task 4)","demo30a worktree add-b"
+"What does git worktree remove refuse, and what does it leave behind?","It refuses a worktree with modified or untracked files unless --force. It never deletes the branch. (Try it 2)","demo30a worktree remove"
+"You rm -rf a worktree folder. What does git worktree list show, and what fixes it?","The entry stays, marked prunable, and its branch stays reserved. git worktree prune forgets it. (Try it 2, Task 4)","demo30a worktree prune"
+"Does git sparse-checkout stop tracking the files it leaves out?","No. It only changes what is written to the working directory. git ls-files still lists them and history answers for them. (Try it 3, Task 2)","demo30a sparse tracked"
+"Difference between sparse-checkout set and add?","set makes the list exactly the directories given; add extends the current list. (Try it 3, Task 3)","demo30a sparse set-vs-add"
+"Why use sparse-checkout set rather than init --cone?","The git-sparse-checkout page calls init deprecated, and set alone turns cone mode on (the default). (Part 2, Try it 3)","demo30a sparse init-deprecated"
+"After sparse-checkout set with a misspelt name, only top-level files remain. Why no error?","Git does not check that the directory exists. git sparse-checkout list shows the typo. (Try it 3, Task 4)","demo30a sparse typo"

@@ -1,4 +1,15 @@
-break-fix/
-first-project/
-demo-app/
-tree-demo/
+# Everything a lab creates (Try it, walkthrough, Break-Fix, source builds) lives under src/
+src/
+# A milestone's practical folder (created beside the milestone file)
+practical-tmp/
+# Verification logs kept on the author's machine
+logs/
+# Superseded drafts: old.md, old-3.md, old-5-final.md, Section-1-milestone-old-1.md
+old*
+*-old*
+new*
+*-new*
+# Finder copies such as "README copy.md"
+* copy*
+# macOS
+.DS_Store

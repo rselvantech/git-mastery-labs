@@ -1,0 +1,16 @@
+#deck:git-mastery-labs::Section 6 - Advanced Topics::25a-git-hooks
+#separator:Comma
+#columns:Front,Back,Tags
+"What decides whether a hook stops the command it is attached to?","Its exit status: non-zero aborts the command, zero lets it go on. Replayed: a pre-commit hook exiting 1 left the log unchanged and the change staged.","demo25a hooks exit-status"
+"What happens when a hook file is not executable?","Git does not run it and prints a hint that it was ignored because it is not set as executable. The commit goes through. Replayed on 2.56.1 and 2.43.0.","demo25a hooks executable-bit"
+"What does a commit-msg hook receive as its argument?","The name of the file that holds the message (.git/COMMIT_EDITMSG in the replay), not the message text. Read it with head -n 1 ""$1"".","demo25a hooks commit-msg-argument"
+"What does git commit --no-verify skip?","pre-commit and commit-msg together, for that one commit. There is no flag to skip only one. -n is the same flag on commit.","demo25a hooks no-verify"
+"What does git push -n do?","It is --dry-run, not a bypass. Replayed: the pre-push hook still ran and refused. Use git push --no-verify to skip it.","demo25a hooks push-n-dry-run"
+"What does Git pass to a pre-push hook?","Two arguments (remote name and location) and, on standard input, one line per ref: local ref, local object name, remote ref, remote object name (githooks page; replayed).","demo25a hooks pre-push-input"
+"What is the remote object name for a branch that is new on the remote?","All zeroes. A ref being deleted has (delete) as local ref and an all-zeroes local object name.","demo25a hooks pre-push-zero"
+"Why does a pre-push hook that uses @{u} miss the first push of a branch?","The branch has no upstream yet (-u sets it as part of the push), so git log @{u}.. fails silently and the check finds nothing. Replayed: a WIP commit was pushed unchecked.","demo25a hooks first-push-gap"
+"How can a pre-push hook check a branch's first push?","Read standard input; for a new ref (zero remote object name) check the commits no remote-tracking ref has: git log <local-oid> --not --remotes.","demo25a hooks stdin-robust"
+"Why should a pre-commit hook check added lines only?","git diff --cached also contains removed lines, so a whole-diff grep for TODO blocks the commit that removes the TODO. Use grep '^+' and drop '^+++'.","demo25a hooks added-lines"
+"Are hooks copied by git clone?","No. A fresh clone had only the .sample files (0 other hooks). Tracked files in the repository, including a hooks directory, are copied.","demo25a hooks not-cloned"
+"How do you point Git at a tracked hooks directory?","git config core.hooksPath .githooks, run once per clone. Replayed: the shared hook ran, and the hook in .git/hooks no longer did.","demo25a hooks hooks-path"
+"Where does Git run a hook from?","The root of the working tree in a non-bare repository (githooks page). Hooks on the receiving side of a push run in the git directory.","demo25a hooks working-directory"

@@ -1,0 +1,11 @@
+#deck:git-mastery-labs::Section 7 - Scenarios & Team Patterns::29-github-actions-ci
+#separator:Comma
+#columns:Front,Back,Tags
+"Can one workflow event have both paths and paths-ignore?","No: GitHub's workflow-syntax page says you cannot use both for the same event. Use one, or paths with ! patterns (which needs at least one path without !). (Part 1)","demo29 actions paths-filters"
+"Does a CI job block a merge by itself?","No. It runs on GitHub's runner whatever a contributor did, but only a required status check in branch protection or a ruleset blocks the merge. (Part 2, Demo 19)","demo29 actions required-check"
+"A workflow is skipped by a path or branch filter. What happens to its checks?","They remain Pending, so a pull request that requires them cannot merge. (Part 2)","demo29 actions pending-check"
+"What does git clone --depth 1 leave out, and what fetches it?","All but one commit, and the tags on older commits, so git describe finds nothing. git fetch --unshallow brings the rest. (Try it 1)","demo29 git shallow-clone"
+"Which commit types does semantic-release's default analyzer release for?","Breaking change: major. feat: minor. fix and perf: patch. A commit matching no rule, such as docs or chore, gets no release type. (Part 3)","demo29 semantic-release default-rules"
+"Why does a GitHub-only semantic-release config list its plugins?","The npm plugin is in the default list and its verifyConditions step wants NPM_TOKEN or an .npmrc, so a project without npm leaves it out. (Part 3)","demo29 semantic-release plugins"
+"What does the semantic-release recipe set on actions/checkout, and what do the pages not say about it?","fetch-depth: 0. The recipe does not explain it; Try it 1 shows the Git side (a depth-1 clone has no older tags). (Part 3)","demo29 actions fetch-depth"
+"Is the GITHUB_TOKEN default read-only for every repository created after 2 February 2023?","No. New enterprises, organizations without an enterprise and personal-account repositories start read-only; a new repository in an organization inherits the organization's setting; existing ones were not changed. (Part 4)","demo29 actions github-token"

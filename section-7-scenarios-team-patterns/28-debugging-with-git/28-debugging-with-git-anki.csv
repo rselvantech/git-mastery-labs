@@ -1,0 +1,13 @@
+#deck:git-mastery-labs::Section 7 - Scenarios & Team Patterns::28-debugging-with-git
+#separator:Comma
+#columns:Front,Back,Tags
+"git blame names a whitespace-only commit. What fixes it?","git blame -w: it ignores whitespace when comparing a commit with its parent, so the line is blamed on the commit before it. (Try it 1)","demo28 blame whitespace"
+"What does a single git blame -C search?","Other files changed in the same commit as the blamed line, for lines moved or copied from them. (Step 2)","demo28 blame c-levels"
+"What does the second -C add?","The commit that created the file being blamed. (Step 3)","demo28 blame c-levels"
+"What does the third -C add?","Any commit in history. It is the level that finds a copy appended to an old file from an unrelated commit. (Step 4)","demo28 blame c-levels"
+"When -C finds a moved line, which commit does blame name?","The commit that first wrote the line in the source file, not the move. Blame keeps following the line through the source's history. (Step 2)","demo28 blame c-source"
+"-C -C -C finds nothing for a line that looks copied. What do you check?","git blame --score-debug: the first number is the score, the letters and digits matched, and it must exceed the threshold (40 by default). A short line scores too low. (Step 5)","demo28 blame score"
+"Difference between git log -S and -G?","-S counts occurrences of a string and names commits where the count changed. -G names commits where a changed line matches the regex, even if the match stayed. (Step 6)","demo28 log pickaxe"
+"Why can bisect run name a commit that is not the bug when the script is tracked late?","Older checkouts do not have the script, so the run fails there and reads as bad. Run the script from a path outside the repository. (Break-Fix 1)","demo28 bisect script"
+"Why can an untested good commit give a wrong bisect answer?","Bisect does not test it, so a commit that is already bad is taken as clean and the answer is the first bad commit after it. Run the script at both ends first. (Break-Fix 2)","demo28 bisect boundary"
+"git log -S with a string X and a path filter prints nothing, but X is in the repo. Why?","The path filter excludes the file that holds it, or the case differs. A string present since the first commit is still found. (Break-Fix 3)","demo28 log pickaxe path"

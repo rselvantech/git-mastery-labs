@@ -1,0 +1,17 @@
+#deck:git-mastery-labs::Section 6 - Advanced Topics::23a-rewriting-history
+#separator:Comma
+#columns:Front,Back,Tags
+"After git filter-branch removes a file, git log --all still shows the commit. Why?","filter-branch saves the old branch tips in refs/original/, and git log --all walks every ref. The file's contents can still be read by hash.","demo23a filter-branch refs-original"
+"Which three things hold old content after a rewrite?","A ref (refs/original/, a backup branch, ORIG_HEAD), the reflog, and the object database until git gc deletes the object.","demo23a rewriting-history survival"
+"Name the three steps that remove filter-branch's old content from a repository.","Delete the refs/original/ refs with git update-ref -d, git reflog expire --expire=now --all, then git gc --prune=now.","demo23a filter-branch cleanup"
+"Backup ref deleted and git log --all is clean. Is the object gone?","Not necessarily: the reflog still names the old commit, so gc keeps it. Check with git cat-file -e <blob-id>.","demo23a reflog gc cat-file"
+"Why does git filter-repo refuse a repository?","It does not look like a fresh clone (for example more than one reflog entry for HEAD). Run it on a fresh clone, or --force on a repository you can replace.","demo23a filter-repo fresh-clone"
+"Why does filter-repo check for a fresh clone, according to its README?","Copies of the old refs inside the repository are not a user-friendly way to recover; wiping a disposable clone is an easier recovery.","demo23a filter-repo design"
+"What does filter-repo do to the origin remote?","It removes it and prints a notice, so a push needs git remote add origin <url> first. With --sensitive-data-removal it keeps origin.","demo23a filter-repo origin-removed"
+"What does --sensitive-data-removal add?","It fetches all refs from origin first, reports the first changed commits and prints next steps, including git push --force --mirror origin.","demo23a filter-repo sensitive-data-removal"
+"Which file format does --replace-text read?","Lines of 'literal:<text>==><replacement>' or 'regex:<pattern>==><replacement>'.","demo23a filter-repo replace-text"
+"A real credential was pushed. What comes first?","Revoke or rotate it. GitHub's page says rewriting is then generally not needed; data can remain in forks, pull requests and cached views.","demo23a rotation secrets"
+"How do you stop an interactive rebase at an old commit?","Mark it edit in the todo list (GIT_SEQUENCE_EDITOR with sed can do it), amend, then git rebase --continue.","demo23a deep-amend edit"
+"After amending commit 1 of 4, which later commits conflict?","Only those that change the amended lines. One replayed cleanly and the one on the same line conflicted in the replay.","demo23a deep-amend conflicts"
+"After a deep amend, which hashes change?","Every commit from the amended one on, even those whose content did not change, because a hash covers the parent. Their old versions stay reachable through the reflog and ORIG_HEAD.","demo23a deep-amend hashes"
+"How do you see that filter-repo cleaned up after itself?","git cat-file -e <blob-id> fails: the old object was already deleted, with no reflog or gc steps by hand.","demo23a filter-repo auto-cleanup"

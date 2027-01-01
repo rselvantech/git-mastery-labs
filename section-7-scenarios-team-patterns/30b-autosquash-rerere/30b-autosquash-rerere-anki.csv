@@ -1,0 +1,12 @@
+#deck:git-mastery-labs::Section 7 - Scenarios & Team Patterns::30b-autosquash-rerere
+#separator:Comma
+#columns:Front,Back,Tags
+"What two things does --autosquash do to a fixup! commit in the todo list?","Moves it directly under the commit whose subject it names, and changes pick to fixup. Without --autosquash it stays an ordinary pick in commit order.","demo30b autosquash todo-list"
+"What is the difference between a fixup! and a squash! commit at rebase time?","fixup keeps only the target's message. squash keeps both messages and opens an editor so you can combine them.","demo30b fixup-vs-squash"
+"Does rebase.autosquash true affect a plain git rebase with no -i?","No. It applies to rebase -i. An explicit git rebase --autosquash does work without -i from Git 2.44; on 2.43.0 it does not.","demo30b rebase-autosquash-config"
+"What happens with git config rebase.autosquash always?","The rebase stops with: fatal: bad boolean config value 'always' for 'rebase.autosquash'. The setting takes only true or false.","demo30b rebase-autosquash-config values"
+"A fixup! commit stays a pick at the end of the todo list. What is the likely cause if --autosquash was passed?","The text after 'fixup! ' matches no earlier commit's subject, for example a typo in a hand-written message or a target that was reworded.","demo30b autosquash troubleshooting"
+"You ran git commit --fixup HEAD but meant the commit before it. What happens at autosquash?","The fix folds into the tip commit, not the one holding the bug. Name the right commit, for example HEAD~1.","demo30b fixup target"
+"After rerere reapplies a resolution, git rerere status is empty. What is still left to do?","git status still lists the path as unmerged (UU). Run git add, then git rebase --continue.","demo30b rerere status"
+"Why must rerere.enabled be true before the first conflict?","The conflicted text is recorded when the conflict appears. A conflict resolved while rerere was off is never recorded, so a repeat is not reapplied.","demo30b rerere enabled-first"
+"How does GitHub's Squash and merge combine the commits, per GitHub's reference page?","Into a single commit on the base branch; the page says pull requests with squashed commits are merged using the fast-forward option.","demo30b github squash-merge"

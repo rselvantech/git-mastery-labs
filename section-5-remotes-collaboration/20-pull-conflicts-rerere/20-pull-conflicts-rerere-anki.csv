@@ -1,0 +1,15 @@
+#deck:git-mastery-labs::Section 5 - Remotes & Collaboration::20-pull-conflicts-rerere
+#separator:Comma
+#columns:Front,Back,Tags
+"What does a plain git pull do on diverged branches with no strategy chosen?","It fetches (origin/main moves), prints hints, and stops with 'fatal: Need to specify how to reconcile divergent branches.' Your branch is not touched.","demo20 pull divergent stop"
+"Name three ways to tell git pull what to do on diverged branches.","A flag for this pull (--no-rebase, --rebase or --ff-only), or git config pull.rebase false|true (or pull.ff only) to make the choice for the repository.","demo20 pull strategy config"
+"What does git pull --ff-only do on diverged branches?","It refuses: 'fatal: Not possible to fast-forward, aborting.' with a hint naming git merge --no-ff and git rebase.","demo20 pull ff-only"
+"What happens to your local commit after git pull --rebase?","It is replayed on top of origin/main and gets a new hash; the history is one straight line (Demo 15's rewrite rule).","demo20 pull rebase rewrite"
+"In a conflict from git pull --no-rebase, why is the bottom marker a hash?","git pull merges the commit it fetched by its id. git merge origin/main on the same state labels the marker origin/main.","demo20 pull-conflict marker hash"
+"In a conflict from git pull --rebase, which marker is your own commit?","The bottom one, labelled with a hash and a subject. HEAD is the work you pulled in. In a git pull --no-rebase conflict it is the other way round.","demo20 rebase-conflict head swapped"
+"How do you finish after resolving a pull --rebase conflict?","git add the file, then git rebase --continue (not git commit). git rebase --abort restores the state from before the pull.","demo20 rebase continue"
+"What does git rerere do the first time a conflict appears and is resolved, with rerere.enabled true?","It prints 'Recorded preimage' at the conflict and 'Recorded resolution' at your commit, and stores preimage and postimage under .git/rr-cache/.","demo20 rerere record"
+"An identical conflict recurs after rerere recorded a resolution. What happens, and what is left for you?","'Resolved ... using previous resolution.': the content is written into the file. The file is still unmerged, so you git add it and git commit (or git rebase --continue).","demo20 rerere reuse still-manual"
+"Does turning rerere on after a conflict was resolved let it reuse that resolution?","No. It was not recorded. The next conflict prints 'Recorded preimage' instead of 'Resolved ...'; set rerere.enabled before the conflict.","demo20 rerere late-enable"
+"Is rerere.enabled global or per repository?","Per repository unless you use git config --global rerere.enabled true.","demo20 rerere scope"
+"What do git rerere status and git rerere diff show?","During a conflict: status lists the files rerere is tracking, and diff shows the recorded conflict against the file's current content. After the file is resolved and staged, status prints nothing.","demo20 rerere status diff"

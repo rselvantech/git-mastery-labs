@@ -1,0 +1,17 @@
+#deck:git-mastery-labs::Section 6 - Advanced Topics::23b-bfg-repo-cleaner
+#separator:Comma
+#columns:Front,Back,Tags
+"What does BFG's --delete-files match on?","The file NAME or a glob only. A '/' in the expression fails BFG's option check, and every file with that name is matched, in any directory (source and usage page; not run here).","demo23b bfg name-only"
+"What did a name-only match remove in the filter-repo stand-in?","--use-base-name --path config.js --invert-paths removed the top-level config.js and vendor/legacy/config.js. A plain --path config.js removed only the top-level one.","demo23b bfg basename filter-repo"
+"What does BFG do with the blobs in your latest commit by default?","It protects them (HEAD by default): they stay, and its report lists them. --protect-blobs-from changes the refs; --no-blob-protection allows changing them.","demo23b bfg protection"
+"What does filter-repo do with the latest commit?","It applies the filter there too: --strip-blobs-bigger-than 1K removed big2.bin from the latest commit. Its author left BFG's protection out on purpose.","demo23b filter-repo head"
+"Does BFG's source require a mirror clone?","No. The usage page recommends a fresh --mirror clone; nothing in the source checks for bare or mirror.","demo23b bfg mirror"
+"What does a plain git push from a mirror clone do?","It forces every ref to match and deletes on the server the refs you deleted in the mirror, with no --force given.","demo23b mirror push"
+"What does BFG's page say it does and does not do to objects?","It updates commits, branches and tags but does not physically delete the unwanted data; run git reflog expire --expire=now --all && git gc --prune=now --aggressive.","demo23b bfg gc"
+"Why did gc not delete the secret in a mirror after a rewrite?","A tag still reached it. A bare mirror has no reflog by default, so reflog expire had nothing to do; every ref had to move.","demo23b gc tag mirror"
+"After a forced push of cleaned history, does the server still hold the object?","Yes. Push moves the server's refs; its old objects go when it runs its own gc.","demo23b push server-copy"
+"What does a BFG size strip leave behind?","A <name>.REMOVED.git-id file holding the old blob id, and a Former-commit-id footer on changed commits (unless --private). File, folder and text removal add no footer.","demo23b bfg removed-git-id footer"
+"What is BFG's default replacement for --replace-text?","***REMOVED***; a line may carry 'regex:' or 'glob:' and '==>' for another replacement. filter-repo shares the default.","demo23b bfg replace-text"
+"Which Java does BFG need?","Java 11 or later, per its usage page; 1.14.0 was the last version for Java 8.","demo23b bfg java"
+"Why was BFG not run in this review?","Its jar comes from Maven Central, which the container could not reach. Claims about it are labelled documentation-based, with Git-level stand-ins replayed.","demo23b bfg not-run"
+"How do you list the biggest blobs in a repository with plain Git?","git rev-list --objects --all | git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' | grep '^blob' | sort -k2,2nr","demo23b rev-list cat-file sizes"

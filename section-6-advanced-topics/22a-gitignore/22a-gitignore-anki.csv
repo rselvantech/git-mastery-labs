@@ -1,0 +1,17 @@
+#deck:git-mastery-labs::Section 6 - Advanced Topics::22a-gitignore
+#separator:Comma
+#columns:Front,Back,Tags
+"You write 'vendor/' and then '!vendor/pkg/file.txt'. Is the file un-ignored?","No. Git does not look inside a directory that is excluded, so the negation is never evaluated; check-ignore -v still names 'vendor/'.","demo22a gitignore negation-trap excluded-directory"
+"You change 'vendor/' to 'vendor/*' and keep '!vendor/pkg/file.txt'. Does the file come back?","No. 'vendor/*' matches the directory vendor/pkg, so the file inside it is again out of reach. Re-include the directory with '!vendor/pkg/'.","demo22a gitignore negation vendor-star"
+"How do you keep exactly one file from a directory two levels down?","'vendor/*', then '!vendor/pkg/', then 'vendor/pkg/*', then '!vendor/pkg/file.txt'. Each level needs its own exclude and re-include.","demo22a gitignore negation nested"
+"What is the matching depth of 'config/' against '/config/'?","'config/' (no leading slash) matches at any depth. '/config/' matches only in the folder that holds the .gitignore. A slash in the middle ('a/config/') anchors too.","demo22a gitignore anchoring pattern-depth"
+"What does '**/temp.cache' match that '/temp.cache' does not?","temp.cache at any depth below the top. '**/' also matches zero directories, so the top-level one matches too.","demo22a gitignore double-star"
+"Does adding a tracked file to .gitignore stop it showing as modified?","No. .gitignore only affects files Git does not yet track. Use git rm --cached <file> and commit.","demo22a gitignore already-tracked rm-cached"
+"git check-ignore app.js prints nothing for a tracked file that is in .gitignore. Why, and how do you see the pattern?","Tracked files are not judged by the patterns, so it exits 1. Add --no-index to see the matching pattern.","demo22a gitignore check-ignore no-index"
+"How do you list tracked files that match an ignore pattern?","git ls-files -i -c --exclude-standard","demo22a gitignore ls-files audit"
+"Does git rm --cached delete the file from disk?","No. It removes it from the index and leaves the working-folder copy. It is still a commit: teammates who pull it lose the file from their folders.","demo22a gitignore rm-cached"
+"What are the ignore sources, highest precedence first?","A .gitignore in the path's own folder, then each parent folder's; .git/info/exclude; the global file (core.excludesFile, by default ~/.config/git/ignore). Within a source the last matching pattern wins.","demo22a gitignore precedence ignore-sources"
+"Which git check-ignore form do you script against, and why not -v?","Plain or -q: 0 when ignored, 1 when not, negations included. -v exits 0 whenever it finds a matching pattern, so a negated (not ignored) file exits 0.","demo22a gitignore check-ignore exit-status"
+"What happens with git check-ignore -v -q?","'fatal: cannot have both --quiet and --verbose' and exit status 128.","demo22a gitignore check-ignore combined-flags"
+"What does a trailing slash do in 'build/'?","It matches directories only. If build is a file, it is not ignored by 'build/'. Without the slash, 'build' matches a file or a directory.","demo22a gitignore trailing-slash"
+"What does git add do with an ignored path?","It refuses and lists the path with a hint naming -f. git add -f stages it anyway, and from then on it is tracked.","demo22a gitignore add-force"

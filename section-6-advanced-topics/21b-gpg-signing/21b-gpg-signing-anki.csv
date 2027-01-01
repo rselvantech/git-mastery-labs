@@ -1,0 +1,17 @@
+#deck:git-mastery-labs::Section 6 - Advanced Topics::21b-gpg-signing
+#separator:Comma
+#columns:Front,Back,Tags
+"What does %G? report for a good signature from a key the verifier has not decided to trust?","U: good signature, unknown trust. git log --show-signature prints 'Good signature ... [unknown]' and a gpg warning that nothing shows the signature belongs to the owner.","demo21b gpg signature-status unknown-trust"
+"Is a 'Good signature' the same claim as 'this signer is trusted'?","No. Good means the content is intact and that key made the signature. Trust, whether the key belongs to who it names, is decided separately, so a good signature can still read [unknown].","demo21b gpg validity-vs-trust"
+"Why can you not show 'unknown trust' from the keyring that made the key?","GPG trusts any key whose secret half it holds, so the signature reads [ultimate] there. It reads [unknown] only in a separate keyring that imported just the public key.","demo21b gpg trust-model own-keyring"
+"What makes a commit's status become B?","The commit's content changed after signing, for example an edited copy of the commit object. gpg reports BAD signature even from a key the verifier fully trusts.","demo21b gpg bad-signature tamper"
+"What does %G? E mean, and how does it differ from N and U?","E: a signature exists but cannot be checked because the keyring has no public key for the signer. N: no signature. U: checked, signer's trust unknown.","demo21b gpg signature-status e-code"
+"What does git verify-commit exit with for a good signature from a key with unknown trust?","0. The exit status says gpg accepted the signature, not that the signer is trusted. Test %G? for G to require trust.","demo21b gpg verify-commit exit-status"
+"What does %G? print for an unsigned commit, and what does git verify-commit exit with?","N, and exit status 1 with no output.","demo21b gpg unsigned verify-commit"
+"After amending a signed commit without -S, what is its status, and what setting changes that?","N. The old signature was made over the old commit and does not carry over. With commit.gpgsign true the amend is signed again.","demo21b gpg amend resign"
+"Does a cherry-pick keep the original commit's signature?","No. The copy is a new commit and comes out N unless commit.gpgsign is true (or you sign it). The original stays G.","demo21b gpg cherry-pick signature"
+"What does commit.gpgsign true do, and for how long?","It signs every commit without -S, until you set it back to false.","demo21b gpg commit-gpgsign"
+"What can user.signingkey hold?","A long key id, a fingerprint, a short key id or an email address: anything gpg accepts as a key specification.","demo21b gpg user-signingkey"
+"With user.signingkey unset, how does Git choose a key, and what happens if none matches?","It looks for a secret key whose user id matches user.email. With no match the commit fails with 'No secret key' and 'fatal: failed to write commit object', and nothing is committed.","demo21b gpg signingkey-fallback"
+"How do you sign one commit with a different key without changing any setting?","git commit --gpg-sign=<key> (or -S<key>).","demo21b gpg gpg-sign-key"
+"How do you check a signature as a teammate would see it, on your own machine?","Export your public key, import it into a second keyring (a different GNUPGHOME) that has no secret key, and run git log --show-signature with GNUPGHOME pointing at it.","demo21b gpg second-keyring gnupghome"

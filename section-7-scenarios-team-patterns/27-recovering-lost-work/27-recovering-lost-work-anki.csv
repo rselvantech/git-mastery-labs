@@ -1,0 +1,14 @@
+#deck:git-mastery-labs::Section 7 - Scenarios & Team Patterns::27-recovering-lost-work
+#separator:Comma
+#columns:Front,Back,Tags
+"Which commands write ORIG_HEAD, and which cases do not?","reset, merge and a rebase that replays commits all write the tip from before the operation. A rebase with nothing to replay writes nothing; a merge that was already up to date still writes it (Try it 1).","demo27 recovery orig-head writers"
+"What is the limit of ORIG_HEAD as a recovery tool?","It holds one value: the next reset, merge or rebase overwrites it, so it only undoes the most recent one.","demo27 recovery orig-head single-slot"
+"After git reset --hard HEAD~1, where is the commit you just discarded?","Still in ORIG_HEAD (and in HEAD's reflog). git reset --hard ORIG_HEAD brings it back; fsck is needed only once ORIG_HEAD is overwritten and the reflog is gone.","demo27 recovery orig-head-trap"
+"Does git log --all show a force-deleted branch's commits?","No: it walks existing refs only. The commits stay in the object database; the hash printed by branch -D, or HEAD's reflog, recovers them with git switch -c <name> <hash>.","demo27 recovery deleted-branch"
+"Why does git reflog | grep <branch-name> find a deleted branch's commit?","HEAD's reflog records each checkout as moving from X to <branch>, so the name appears in the checkout lines (and in the commit message if it repeats it). It finds nothing for a branch that was never checked out.","demo27 recovery reflog-grep"
+"Does git fsck --lost-found count reflog entries as reaching a commit?","No. It lists a dropped commit while the reflog still holds it. Plain git fsck counts reflogs, so it lists the commit only after reflog expire.","demo27 recovery fsck-reflogs"
+"What does git fsck --lost-found write to disk?","One file per dangling object under .git/lost-found/: a commit's hash in commit/<hash>; a tag's hash and a blob's contents in other/<hash>.","demo27 recovery lost-found-files"
+"fsck --lost-found lists several dangling commits. How do you choose?","git log -1 --format=%s <hash> on each; fsck cannot say which you want, and a rebase or an earlier recovery leaves its own dangling commit.","demo27 recovery fsck-candidates"
+"Until when can fsck --lost-found find a dropped commit?","While the object exists: a plain gc keeps it two weeks in a cruft pack after the reflog is expired; gc --prune=now deletes it.","demo27 recovery fsck-deadline"
+"After gc --prune=now, which of reset --hard, amend, branch -D and stash drop is lost?","Only the dropped stash: the other three leave a reflog entry in HEAD's reflog, and stash drop removes the stash's own reflog entry (Try it 3).","demo27 recovery prune-now-survivors"
+"What is the recovery decision order?","1) git reset --hard ORIG_HEAD for the last reset, merge or rebase. 2) git reflog for anything recent. 3) git fsck --lost-found when no entry remains, before gc --prune=now.","demo27 recovery decision-order"

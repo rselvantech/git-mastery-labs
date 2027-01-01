@@ -1,0 +1,11 @@
+#deck:git-mastery-labs::Section 7 - Scenarios & Team Patterns::31-github-pages-hosting
+#separator:Comma
+#columns:Front,Back,Tags
+"A branch-publishing deploy action succeeds and updates gh-pages but the site 404s and Pages says not deployed. What setting should you check first?","The Pages source. In the reported discussion it was set to GitHub Actions while the action committed to a branch; Deploy from a branch fixed it.","demo31 pages source-mismatch"
+"Which permissions does the deploy-pages job need?","pages: write and id-token: write. pages lets the GITHUB_TOKEN create a Pages deployment; id-token lets the job request the OIDC token.","demo31 pages permissions"
+"Is gh-pages a special branch name?","No. The publishing-source page allows any branch; gh-pages is the name external deploy tools commit to. It is an ordinary branch.","demo31 pages gh-pages"
+"What does git worktree add --orphan -b gh-pages ../site create?","A new worktree on a new branch with no commits and no history, so its first commit has no parent and git merge-base with main finds no common ancestor.","demo31 worktree orphan"
+"What must be at the root of the published folder or branch?","The site itself, with index.html at the top. Copy the contents of the build folder, not the folder or the repository.","demo31 pages build-output"
+"What size limits does the upload-pages-artifact README give?","1 GB officially supported, a 10-minute deployment timeout that larger tarballs often exceed, and an unofficial maximum of 10 GB.","demo31 pages size-limits"
+"How does a CNAME file behave under a branch source versus a custom GitHub Actions workflow?","Branch: saving the domain commits a CNAME file to the source branch root. Workflow: no CNAME file is created and any existing one is ignored and not required.","demo31 pages cname"
+"Which DNS records point a subdomain and an apex domain at Pages?","Subdomain: a CNAME record to <user>.github.io (no repository name). Apex: A and AAAA records, or an ALIAS or ANAME record.","demo31 pages dns"

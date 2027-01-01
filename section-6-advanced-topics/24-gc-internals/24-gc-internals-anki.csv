@@ -1,0 +1,17 @@
+#deck:git-mastery-labs::Section 6 - Advanced Topics::24-gc-internals
+#separator:Comma
+#columns:Front,Back,Tags
+"What does git gc do to loose objects?","It packs them into one pack file with an index and deletes nothing that is reachable. Replayed: 10 commits, 30 loose objects, then count 0, in-pack 30, packs 1.","demo24 gc packing"
+"Why does a commit dropped with reset --hard survive a plain git gc?","The reflog still names it, and gc keeps what the reflog names (Try it 2, Task 1).","demo24 gc reflog"
+"The reflog is expired. Does a plain git gc delete the dropped commit?","No. It is unreachable but inside the grace period (two weeks by default, documented), so gc keeps it in a separate pack with a .mtimes file.","demo24 gc grace-period cruft"
+"What deletes a dropped commit immediately?","git reflog expire --expire=now --all, then git gc --prune=now.","demo24 gc prune-now"
+"Does ORIG_HEAD keep a dropped commit alive?","No. It named the commit the whole time in Try it 2 and gc --prune=now still deleted it.","demo24 gc orig-head"
+"What does git prune --dry-run list?","The unreachable loose objects that would be deleted, one line each starting with the hash and followed by the type.","demo24 prune dry-run"
+"Does git prune delete an object that is already packed?","No. It handles loose objects only; use gc --prune=now.","demo24 prune packed"
+"Why did git prune --dry-run list nothing right after a reset --hard?","The reflog still names the dropped commit, so it is not unreachable yet.","demo24 prune reflog"
+"What are the documented defaults of gc.reflogExpire, gc.reflogExpireUnreachable and gc.pruneExpire?","90 days, 30 days and 2 weeks (git-gc manual page; not waited out in this demo).","demo24 gc defaults documentation"
+"What does git config gc.pruneExpire print when you never set it?","Nothing, with exit status 1. The default lives in Git.","demo24 config unset"
+"When does git gc --auto do work?","When the estimated loose-object count is over gc.auto (default 6700, documented). Replayed: 1503 loose objects did nothing by default and packed with gc.auto=256.","demo24 gc auto"
+"What does gc.auto=0 do?","It turns off the automatic check. Replayed: gc --auto did nothing with 1503 loose objects.","demo24 gc auto-zero"
+"Why does removing a big file in a later commit not shrink the repository?","The earlier commit that added it still reaches the blob, so gc has nothing unreachable to delete.","demo24 gc reachable big-file"
+"Which file do you give git verify-pack?","The .idx file of the pack, not the .pack.","demo24 verify-pack idx"

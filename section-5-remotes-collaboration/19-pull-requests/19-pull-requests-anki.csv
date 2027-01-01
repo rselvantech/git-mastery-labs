@@ -1,0 +1,15 @@
+#deck:git-mastery-labs::Section 5 - Remotes & Collaboration::19-pull-requests
+#separator:Comma
+#columns:Front,Back,Tags
+"Is a pull request a Git object?","No. It is a GitHub record (title, description, base and head branch, review state) that points at a branch. The branch and commits exist from the push.","demo19 pull-request not-a-git-object"
+"How do you fetch pull request 7's branch into a local branch pr-7?","git fetch origin pull/7/head:pr-7. A default clone's fetch rule copies refs/heads/* only, so the ref must be named.","demo19 refs-pull fetch"
+"What does git ls-remote origin show that git branch -r does not?","Every ref on the server, including refs/pull/<n>/head. git branch -r lists only your remote-tracking branches.","demo19 ls-remote refs-pull"
+"What does a server setting receive.hideRefs refs/pull do?","Pushes to refs under that prefix are refused: '! [remote rejected] HEAD -> refs/pull/1/head (deny updating a hidden ref)'. Other branches are unaffected.","demo19 hideRefs read-only"
+"What does receive.denyNonFastForwards true do to git push --force and --force-with-lease?","The server refuses both: 'remote: error: denying non-fast-forward refs/heads/main' and '(non-fast-forward)'. An ordinary fast-forward push still works.","demo19 denyNonFastForwards force-push"
+"Why does Demo 18's lease not stop a server-enforced force-push block?","The lease is a check your own clone makes against its origin/<branch>. A server setting applies to every push whatever flags it carries.","demo19 lease server-side"
+"What does receive.denyDeletes true do?","The server refuses deleting a ref: '! [remote rejected] feature/x (deletion prohibited)'.","demo19 denyDeletes"
+"Where does GitHub look for CODEOWNERS, and which file is used if several exist?","In .github/, the repository root or docs/, searched in that order; the first found is used (GitHub's About code owners).","demo19 codeowners location"
+"In CODEOWNERS, which matching line applies when several match a path?","The last matching pattern takes the most precedence, so write general lines first and specific lines last.","demo19 codeowners last-match"
+"How do you list several owners for one CODEOWNERS pattern?","On the same line. Split across lines, the pattern matches only the last owner mentioned (GitHub's About code owners).","demo19 codeowners owners-same-line"
+"Does a CODEOWNERS file alone make owner approval a requirement?","No. It requests reviews. Requiring approval from a code owner is a separate setting an administrator enables on top of required reviews (GitHub's About code owners).","demo19 codeowners enforcement"
+"When are code owners requested for a pull request that started as a draft?","Not while it is a draft. Marking it ready for review requests them (GitHub's pages). gh pr ready <n> marks it ready; --undo converts it back to a draft.","demo19 draft ready codeowners"
