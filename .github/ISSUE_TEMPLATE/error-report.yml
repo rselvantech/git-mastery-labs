@@ -1,0 +1,48 @@
+name: Error report
+description: A command, output or explanation in a demo does not match what you got.
+title: "[Demo NN] short description"
+body:
+  - type: input
+    id: demo
+    attributes:
+      label: Demo
+      description: The demo folder and the place in it.
+      placeholder: "15-rebasing, Try it 3"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: Output you got
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Output or statement in the demo
+      description: Quote the lines that differ.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Output of `git --version`
+      placeholder: git version 2.56.1
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "macOS 15, Ubuntu 24.04, Windows 11 with WSL2"
+    validations:
+      required: true

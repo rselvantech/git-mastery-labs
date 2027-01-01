@@ -4,6 +4,11 @@ A hands-on course in Git and GitHub, from what a commit is made of to how a
 team ships software with it. Each lab is a short, runnable demo you type
 into a real terminal; each section ends with a gate you pass before moving on.
 
+It covers the Git object model, the staging area, branching, merging,
+rebasing, cherry-pick and bisect, stash and the reflog, recovering lost work,
+remotes and pull requests, tags and GPG signing, hooks, worktrees, GitHub
+Actions and GitHub Pages.
+
 **Series version:** Git 2.56.1 &nbsp;·&nbsp; **Format:** 7 sections, 40 demos,
 7 milestone gates &nbsp;·&nbsp; **Platform:** macOS, Linux or WSL2
 
@@ -13,14 +18,17 @@ into a real terminal; each section ends with a gate you pass before moving on.
 
 1. [What this is, and what to expect](#what-this-is-and-what-to-expect)
 2. [Who it is for](#who-it-is-for)
-3. [Before you start](#before-you-start)
-4. [How the course is organised](#how-the-course-is-organised)
-5. [Syllabus](#syllabus)
-6. [How to work through a demo](#how-to-work-through-a-demo)
-7. [Milestone gates](#milestone-gates)
-8. [Repository layout](#repository-layout)
-9. [Known limits](#known-limits)
-10. [Ground rules for accuracy](#ground-rules-for-accuracy)
+3. [Quick start](#quick-start)
+4. [Before you start](#before-you-start)
+5. [How the course is organised](#how-the-course-is-organised)
+6. [Syllabus](#syllabus)
+7. [How to work through a demo](#how-to-work-through-a-demo)
+8. [Milestone gates](#milestone-gates)
+9. [Repository layout](#repository-layout)
+10. [Known limits](#known-limits)
+11. [Ground rules for accuracy](#ground-rules-for-accuracy)
+12. [Contributing and reporting errors](#contributing-and-reporting-errors)
+13. [License](#license)
 
 ---
 
@@ -68,6 +76,26 @@ cold-recall questions, go back to the previous section.
 
 ---
 
+## Quick start
+
+1. **Get the repository.** Clone it, or download it as a ZIP from the
+   repository page and unpack it. The demos are Markdown files: read them on
+   GitHub or in any Markdown viewer next to a terminal.
+2. **Check Git.** Run `git --version`. The course is written for 2.56.1;
+   Demo 01 shows how to install it.
+3. **Open Demo 01**, `section-1-git-foundations-internals/01-git-github-introduction/README.md`,
+   and go in order. Each demo's Prerequisites table says what it assumes.
+4. **Type the commands in a scratch folder.** Each demo tells you which one
+   and how to remove it.
+5. **Add the flashcards (optional).** Each demo has an `-anki.csv` file. In
+   Anki choose File → Import and pick the file; its first lines name the
+   deck (`git-mastery-labs::Section N - …::<demo>`). Anki reads those header
+   lines from version 2.1.54 on (Anki manual, text-file import, read
+   2027-01-01).
+6. **Take the section milestone** before moving to the next section.
+
+---
+
 ## Before you start
 
 | Requirement | Detail |
@@ -80,7 +108,8 @@ cold-recall questions, go back to the previous section.
 
 Nothing in the demos changes your global Git settings unless it says so first.
 Exercises run in a scratch folder (`src/` inside each demo, or `practical-tmp/` for a
-milestone practical) that the demo tells you how to remove.
+milestone practical) that the demo tells you how to remove. Git ignores both, so
+they never show up in `git status` of this repository.
 
 ---
 
@@ -104,9 +133,11 @@ make Sections 4 and 7 safe to practise.
 
 ## Syllabus
 
-Folder names are the demo's directory; each holds a `README.md`.
+Each section is a folder (named under its heading) that holds its demo folders and its milestone file. Each demo folder holds a `README.md`.
 
 ### Section 1 — Git Foundations & Internals
+
+Folder: `section-1-git-foundations-internals/`
 
 | Demo | Folder | Topic |
 |---|---|---|
@@ -116,9 +147,11 @@ Folder names are the demo's directory; each holds a `README.md`.
 | 04 | `04-trees-staging-area` | Trees and the staging area (the index) |
 | 05 | `05-commits-three-area-model` | Commits and the three-area model |
 
-Milestone: `00a-section-1-milestone.md`
+Milestone: `section-1-git-foundations-internals/Section-1-milestone.md`
 
 ### Section 2 — Core Daily Workflow
+
+Folder: `section-2-core-daily-workflow/`
 
 | Demo | Folder | Topic |
 |---|---|---|
@@ -127,9 +160,11 @@ Milestone: `00a-section-1-milestone.md`
 | 08 | `08-undoing-changes` | Undoing changes in every common situation |
 | 09 | `09-stashing-cleaning-reflog` | Stash, clean, and the reflog as a safety net |
 
-Milestone: `00b-section-2-milestone.md`
+Milestone: `section-2-core-daily-workflow/Section-2-milestone.md`
 
 ### Section 3 — Branching & Navigation
+
+Folder: `section-3-branching-navigation/`
 
 | Demo | Folder | Topic |
 |---|---|---|
@@ -140,9 +175,11 @@ Milestone: `00b-section-2-milestone.md`
 | 12b | `12b-vscode` | VS Code Source Control |
 | 12c | `12c-gitlens` | GitLens |
 
-Milestone: `00c-section-3-milestone.md`
+Milestone: `section-3-branching-navigation/Section-3-milestone.md`
 
 ### Section 4 — Merging, Rebasing & Conflict Resolution
+
+Folder: `section-4-merging-rebasing-conflicts/`
 
 | Demo | Folder | Topic |
 |---|---|---|
@@ -151,9 +188,11 @@ Milestone: `00c-section-3-milestone.md`
 | 15 | `15-rebasing` | How rebase works, interactive rebase |
 | 16 | `16-cherry-pick-bisect` | `cherry-pick` and `bisect` |
 
-Milestone: `00d-section-4-milestone.md`
+Milestone: `section-4-merging-rebasing-conflicts/Section-4-milestone.md`
 
 ### Section 5 — Remotes & Collaboration
+
+Folder: `section-5-remotes-collaboration/`
 
 | Demo | Folder | Topic |
 |---|---|---|
@@ -162,9 +201,11 @@ Milestone: `00d-section-4-milestone.md`
 | 19 | `19-pull-requests` | The pull request workflow |
 | 20 | `20-pull-conflicts-rerere` | Conflicts during a pull, and `rerere` |
 
-Milestone: `00e-section-5-milestone.md`
+Milestone: `section-5-remotes-collaboration/Section-5-milestone.md`
 
 ### Section 6 — Advanced Topics
+
+Folder: `section-6-advanced-topics/`
 
 | Demo | Folder | Topic |
 |---|---|---|
@@ -179,9 +220,11 @@ Milestone: `00e-section-5-milestone.md`
 | 25a | `25a-git-hooks` | Git hooks |
 | 25b | `25b-husky-lint-staged-commitlint` | Husky, lint-staged and commitlint |
 
-Milestone: `00f-section-6-milestone.md`
+Milestone: `section-6-advanced-topics/Section-6-milestone.md`
 
 ### Section 7 — Scenarios & Team Patterns
+
+Folder: `section-7-scenarios-team-patterns/`
 
 | Demo | Folder | Topic |
 |---|---|---|
@@ -193,7 +236,7 @@ Milestone: `00f-section-6-milestone.md`
 | 30b | `30b-autosquash-rerere` | Autosquash, `rerere` in a rebase, squashing at GitHub |
 | 31 | `31-github-pages-hosting` | GitHub Pages and hosting |
 
-Milestone: `00g-section-7-milestone.md`
+Milestone: `section-7-scenarios-team-patterns/Section-7-milestone.md`
 
 ---
 
@@ -236,7 +279,7 @@ A milestone is a gate, not a lesson. There is one per section, in three parts:
 | Component | What it checks |
 |---|---|
 | Cold recall | Questions answered from memory, with no notes |
-| Hands-on practical | A closed-book task in `practical-tmp/` with a numbered checklist; all checks must pass |
+| Hands-on practical | A closed-book task in `practical-tmp/` (beside the milestone file) with a numbered checklist; all checks must pass |
 | Command quiz | Multiple choice, with a score guide |
 
 Each milestone states its own thresholds. All three components must be met;
@@ -251,14 +294,27 @@ before you retry.
 ```
 git-mastery-labs/
 ├── README.md                          this file
-├── 00a … 00g-section-N-milestone.md   one gate per section
-└── NN[x]-<topic>/                     one folder per demo
-    ├── README.md                      the demo, with its Anki deck and quiz as appendices
-    ├── <demo>-anki.csv                Anki flashcards
-    ├── <demo>-quiz.md                 standalone quiz
-    └── src/                           everything the demo creates: try-it/, the walkthrough
-                                       repositories and break-fix/; safe to delete
+├── LICENSE                            MIT License
+├── CONTRIBUTING.md                    how to report an error or suggest a change
+├── .gitignore
+├── .github/                           error-report issue form
+└── section-N-<slug>/                  seven section folders
+    ├── Section-N-milestone.md         the gate for that section
+    └── NN[x]-<topic>/                 one folder per demo
+        ├── README.md                  the demo, with its Anki deck and quiz as appendices
+        ├── <demo>-anki.csv            Anki flashcards
+        ├── <demo>-quiz.md             standalone quiz
+        └── src/                       everything the demo creates: try-it/, the walkthrough
+                                       repositories, break-fix/; created when you run
+                                       it, ignored by Git, safe to delete
 ```
+
+Demos 12a, 12b and 12c are the exception: each is a `README.md` alone, and
+its flashcards and quiz are the appendices inside it.
+
+A milestone's practical works in `practical-tmp/`, created beside the
+milestone file. It is also ignored by Git and removed by the practical's
+clean-up step.
 
 ---
 
@@ -293,3 +349,19 @@ These are the rules the content is held to, and the reason you can trust a
 
 If you find an error, note the demo, the command and the output you got, and
 the Git version from `git --version`. That is enough to reproduce it.
+
+---
+
+## Contributing and reporting errors
+
+Open an issue with the **Error report** form; it asks for the demo, the
+command, the two outputs and your Git version. Small fixes can go straight to
+a pull request. `CONTRIBUTING.md` has the details and the rules the content
+follows.
+
+---
+
+## License
+
+MIT License. See `LICENSE`. You may use, copy, adapt and teach from these
+labs; keep the copyright and licence notice with what you redistribute.
